@@ -81,4 +81,4 @@ val Transaction_Detail = spark.read.jdbc(jdbcUrl, "TransactionDetail", connectio
 display(Transaction_Detail.select("date","AccountID", "Amount"))
 
 
-
++Atenção: Após este laboratório remova os ativos criados Databricks e SQL Server para evitar custos em sua assintatura Azure+
