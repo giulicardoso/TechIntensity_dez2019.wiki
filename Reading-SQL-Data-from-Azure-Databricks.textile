@@ -59,34 +59,26 @@ SELECT COUNT(*) from TransactionDetail
 
 +Acessando o SQL a partir do Databricks usando scala+
 5. Crie um notebook no Databricks (Verifique se ele está atrelado ao cluster criado anteriormente no passo 3)
-6. Copie o código no na celula do notebook, troque o usuário e senha e execute
+6. Copie o código no na celula do notebook, troque o usuário e senha e execute.
 
-pre.
-%scala
+
+pre.  %scala
 // importa o driver
 import java.util.Properties
 import java.sql.DriverManager
-pre.
 // Instancia o driver
 val driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
-pre.
 // Passa string de conexão
 // É possivel usar o Azure KeyVault para não adicionar senhas ref. https://www.mssqltips.com/sqlservertip/6151/using-azure-databricks-to-query-azure-sql-database/
 val jdbcUrl = s"jdbc:sqlserver://techgiulic.database.windows.net:1433;database=tech;user=user;password=senha;"
-pre.
 // Create a Properties() object to hold the parameters.
 import java.util.Properties
 val connectionProperties = new Properties()
 //val driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
 //connectionProperties.setProperty("Driver", driverClass)
-pre.
 val Transaction_Detail = spark.read.jdbc(jdbcUrl, "TransactionDetail", connectionProperties)
 //Transaction_Detail.printSchema
-
 display(Transaction_Detail.select("date","AccountID", "Amount"))
-
-
-
 
 
 
