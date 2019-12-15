@@ -1,0 +1,98 @@
+Com a popularização do Azure Databricks é comum os engenheiros de dados e cientistas de dados trabalharem somente com o ambiente de notebooks sem necessitar de outra IDE elevando a produtividade no desenvolvimento, além de se beneficiar da praticidade e colaboração do ambiente de notebook.
+
+Neste Laboratório é demonstrada de maneira simples a criação de uma base de dados/tabela simples no Azure SQLDB e o consumo desta através do Azure Databricks
+
++Passo a Passo+
+1. Crie um Resource Group exemplo: rg_tech (East US)
++Instância SQLDB+
+2. Crie um SQLDB (Todos os parametros padrões, utilize o resource group criado no passo anterior)
+Utilize o nome "tech" para o banco de dados
+Defina o usuário e senha para conexão
+
++Databricks+
+3. Crie um cluster datababricks (Todas as configurações padrão - Workspace "tech") sob o mesmo resouce group criado no passo 1 de prefência na mesma região 
+
++Tabela de exemplo no SQL Server+
+4. Execute o script SQL a seguir para realizar a criação e inserção de registros na tabela de exemplo
+AdicionE o IP Na regra de firewall se necessário
+Abra o Query Editor e cole o script abaixo:
+
+pre. USE Tech
+ GO
+ --===== If the test table already exists, drop it in case we need to rerun.
+ 
+pre.      IF OBJECT_ID('TransactionDetail') IS NOT NULL
+        DROP TABLE TransactionDetail
+GO
+--===== Create the test table (TransactionDetail) 
+ CREATE TABLE dbo.TransactionDetail
+        (
+        TransactionDetailID INT IDENTITY(1,1), 
+        Date                DATETIME,
+        AccountID           INT,
+        Amount              MONEY 
+      )
+GO
+/*************************************************************************************
+ Populate the table 
+*************************************************************************************/
+--===== Preset the environment for appearance and speed
+    SET NOCOUNT ON
+--===== Populate the table 
+  WHILE (ISNULL(IDENT_CURRENT('TransactionDetail'),0)) < 1000000 
+  BEGIN
+         INSERT INTO dbo.TransactionDetail
+                (Date, AccountID, Amount)
+         SELECT TOP 10000
+                --10 years worth of dates with times from 1/1/2000 to 12/31/2009
+                CAST(RAND(CHECKSUM(NEWID()))*3653.0+36524.0 AS DATETIME) AS Date,
+                --100 different account numbers
+                ABS(CHECKSUM(NEWID()))%100+1,
+                --Dollar amounts from -99.99 to + 99.99
+                CAST(CHECKSUM(NEWID())%10000 /100.0 AS MONEY)
+           FROM SysColumns sc1
+          CROSS JOIN SysColumns sc2
+    END
+GO
+---- CHECK IF POPULATED
+SELECT COUNT(*) from TransactionDetail
+
++Acessando o SQL a partir do Databricks usando scala+
+5. Crie um notebook no Databricks (Verifique se ele está atrelado ao cluster criado anteriormente no passo 3)
+6. Copie o código no na celula do notebook e execute
+
+pre. %scala
+// importa o driver
+import java.util.Properties
+import java.sql.DriverManager
+pre.
+// Passa as variáveis de conexão
+// É possivel usar o Azure KeyVault para não adicionar senhas ref. https://www.mssqltips.com/sqlservertip/6151/using-azure-databricks-to-query-azure-sql-database/
+val jdbcUsername = "giulic"
+val jdbcPassword = "P@ssw0rd1"
+val driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+pre.
+// passa string de conexão
+val jdbcUrl = s"jdbc:sqlserver://techgiulic.database.windows.net:1433;database=tech;user=giulic;password=P@ssw0rd1;"
+pre.
+// Create a Properties() object to hold the parameters.
+import java.util.Properties
+val connectionProperties = new Properties()
+//val driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+//connectionProperties.setProperty("Driver", driverClass)
+pre.
+val Transaction_Detail = spark.read.jdbc(jdbcUrl, "TransactionDetail", connectionProperties)
+//Transaction_Detail.printSchema
+pre.
+display(Transaction_Detail.select("date","AccountID", "Amount"))
+
+
+
+
+
+
+
+
+
+
+
