@@ -70,7 +70,7 @@ import java.sql.DriverManager
 val driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
 // Passa string de conexão
 // É possivel usar o Azure KeyVault para não adicionar senhas ref. https://www.mssqltips.com/sqlservertip/6151/using-azure-databricks-to-query-azure-sql-database/
-val jdbcUrl = s"jdbc:sqlserver://techgiulic.database.windows.net:1433;database=tech;user=user;password=senha;"
+val jdbcUrl = s"jdbc:sqlserver://servidor.database.windows.net:1433;database=tech;user=user;password=senha;"
 // Create a Properties() object to hold the parameters.
 import java.util.Properties
 val connectionProperties = new Properties()
