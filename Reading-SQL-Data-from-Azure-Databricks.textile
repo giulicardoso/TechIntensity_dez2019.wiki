@@ -5,7 +5,7 @@ Neste Laboratório é demonstrada de maneira simples a criação de uma base de 
 +Passo a Passo+
 1. Crie um Resource Group exemplo: rg_tech (East US)
 +Instância SQLDB+
-2. Crie um SQLDB (Todos os parametros padrões, utilize o resource group criado no passo anterior)
+2. Crie um SQLDB (Utilize todos os parametros padrões, utilize o resource group criado no passo anterior)
 Utilize o nome "tech" para o banco de dados
 3. Crie um novo servidor e defina o usuário e senha para conexão
 
