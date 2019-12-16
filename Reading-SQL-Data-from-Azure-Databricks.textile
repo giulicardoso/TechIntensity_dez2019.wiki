@@ -56,7 +56,6 @@ GO
 GO
 ---- CHECK IF POPULATED
 SELECT COUNT(*) from TransactionDetail
-
 ---- QUERY TEST
 SELECT * FROM TransactionDetail
 
