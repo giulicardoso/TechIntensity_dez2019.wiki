@@ -10,7 +10,7 @@ Utilize o nome "tech" para o banco de dados
 3. Crie um novo servidor e defina o usuário e senha para conexão
 
 +Databricks+
-3. Crie um cluster datababricks (Todas as configurações padrão - Workspace "tech") sob o mesmo resouce group criado no passo 1 de prefência na mesma região 
+3. Crie um serviço datababricks (Todas as configurações padrão - Workspace "tech") sob o mesmo resouce group criado no passo 1 de prefência na mesma região 
 
 +Tabela de exemplo no SQL Server+
 4. Execute o script SQL a seguir para realizar a criação e inserção de registros na tabela de exemplo
@@ -59,9 +59,10 @@ SELECT COUNT(*) from TransactionDetail
 
 
 +Acessando o SQL a partir do Databricks usando scala+
-5. Crie um notebook no Databricks (Verifique se ele está atrelado ao cluster criado anteriormente no passo 3)
-6. Copie o código no na celula do notebook, troque o usuário e senha e execute.
-
+5. Abra o workspace criado no Databricks
+6. Acesse a opção Cluster e crie um novo cluster (Utilize as opções padrões)
+7. Acesse a opção workspace e cria um notebook (QuerySQL)
+8. Copie o código no na celula do notebook, edite a string de conexão para apontar para o servidor SQL Server criado anteriormente e execute.
 
 pre.  %scala
 // importa o driver
