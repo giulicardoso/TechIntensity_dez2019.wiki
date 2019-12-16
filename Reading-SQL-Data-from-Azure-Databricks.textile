@@ -7,7 +7,7 @@ Neste Laboratório é demonstrada de maneira simples a criação de uma base de 
 +Instância SQLDB+
 2. Crie um SQLDB (Todos os parametros padrões, utilize o resource group criado no passo anterior)
 Utilize o nome "tech" para o banco de dados
-3. Crie um novo servidor (ex. TechInt) e defina o usuário e senha para conexão
+3. Crie um novo servidor e defina o usuário e senha para conexão
 
 +Databricks+
 3. Crie um cluster datababricks (Todas as configurações padrão - Workspace "tech") sob o mesmo resouce group criado no passo 1 de prefência na mesma região 
