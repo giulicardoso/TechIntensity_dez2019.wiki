@@ -63,7 +63,9 @@ SELECT COUNT(*) from TransactionDetail
 6. Acesse a opção Cluster e crie um novo cluster (Utilize as opções padrões)
 7. Acesse a opção workspace e crie um notebook (QuerySQL)
 8. Copie o código a seguir na celula do notebook criado anteriormente, edite a string de conexão para apontar para o servidor SQL Server criado anteriormente e execute.
+
 _Obs: Pode ser necessária a criação de uma nova regra de Firewall no servidor SQL Server para admitir este acesso_
+
 pre.  %scala
 // importa o driver
 import java.util.Properties
