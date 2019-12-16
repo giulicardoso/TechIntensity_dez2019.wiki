@@ -61,8 +61,8 @@ SELECT COUNT(*) from TransactionDetail
 +Acessando o SQL a partir do Databricks usando scala+
 5. Abra o workspace criado no Databricks
 6. Acesse a opção Cluster e crie um novo cluster (Utilize as opções padrões)
-7. Acesse a opção workspace e cria um notebook (QuerySQL)
-8. Copie o código no na celula do notebook, edite a string de conexão para apontar para o servidor SQL Server criado anteriormente e execute.
+7. Acesse a opção workspace e crie um notebook (QuerySQL)
+8. Copie o código a seguir na celula do notebook criado anteriormente, edite a string de conexão para apontar para o servidor SQL Server criado anteriormente e execute.
 
 pre.  %scala
 // importa o driver
