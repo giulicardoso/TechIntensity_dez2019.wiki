@@ -57,6 +57,9 @@ GO
 ---- CHECK IF POPULATED
 SELECT COUNT(*) from TransactionDetail
 
+---- QUERY TEST
+SELECT * FROM TransactionDetail
+
 +Acessando o SQL a partir do Databricks usando scala+
 5. Crie um notebook no Databricks (Verifique se ele está atrelado ao cluster criado anteriormente no passo 3)
 6. Copie o código no na celula do notebook, troque o usuário e senha e execute.
